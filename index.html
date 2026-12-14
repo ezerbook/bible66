@@ -51,6 +51,10 @@ header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .nav:hover{border-color:#d9c6a8}.nav:disabled{opacity:.35;cursor:default}
 .all{flex:1;height:62px;border-radius:999px;background:var(--ink);color:#fff;font-family:Jua,sans-serif;font-size:22px;display:flex;align-items:center;justify-content:center;gap:10px}
 .all.on{background:#c0392b}
+.dl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap;margin-top:14px;padding:14px 18px;border-radius:20px;background:#fff7e8;border:2px dashed #f0c987;text-decoration:none;color:var(--ink);font-family:Jua,sans-serif;font-size:19px}
+.dl:hover{background:#fff1d6}
+.dl small{font-family:"Gowun Dodum",sans-serif;font-size:13px;color:var(--muted)}
+.dlall{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px}
 .dots{display:flex;justify-content:center;gap:3px;margin-top:14px;flex-wrap:wrap}
 .dots i{width:7px;height:7px;border-radius:50%;background:#e4d3b8}.dots i.on{background:var(--ink);width:18px;border-radius:4px}
 .dots i.nt{background:#d6c7e6}.dots i.nt.on{background:var(--ink)}
@@ -104,12 +108,14 @@ input[type=file]{display:none}
       <button class="all" id="allBtn"><span id="allIco">▶</span> <span id="allTxt">모두 듣기</span></button>
       <button class="nav" id="next" aria-label="다음 페이지"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
+    <a class="dl" id="dl" href="worksheets/01.pdf" download><span>✏️ 따라쓰기 내려받기</span><small>A4 PDF · 인쇄해서 써 봐요</small></a>
     <div class="dots" id="dots"></div>
   </main>
 </div>
 
 <div class="ov" id="tocOv"><div class="sheet">
   <h2>목차 <button data-close aria-label="닫기">×</button></h2>
+  <a class="dlall" href="worksheets/all.pdf" download="성경66권_따라쓰기_전체.pdf">✏️ 66권 따라쓰기 전체 내려받기 (PDF)</a>
   <h3>구약 39권</h3><div class="toc" id="tocOT"></div>
   <h3>신약 27권</h3><div class="toc" id="tocNT"></div>
 </div></div>
@@ -173,6 +179,7 @@ function render(){
       </span></button>`;
   }).join('');
   $('prev').disabled = page===0; $('next').disabled = page===65;
+  $('dl').href = 'worksheets/'+b.n+'.pdf'; $('dl').setAttribute('download', b.n+'_'+b.name+'_따라쓰기.pdf');
   $('dots').innerHTML = BOOKS.map((_,i)=>`<i class="${i>=39?'nt':''}${i===page?' on':''}"></i>`).join('');
   markPlaying();
   try{ if(location.hash !== '#p'+(page+1)) history.replaceState(null,'','#p'+(page+1)); }catch(e){}
